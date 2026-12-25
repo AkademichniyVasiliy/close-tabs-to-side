@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Close Tabs to the Left/Right — Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main class="page">
+    <header class="header">
+      <img src="icons/icon48.png" alt="" width="40" height="40">
+      <div>
+        <h1>Close Tabs to the Left/Right</h1>
+        <p class="subtitle">Settings</p>
+      </div>
+    </header>
+
+    <section class="card" aria-labelledby="shortcuts-heading">
+      <h2 id="shortcuts-heading">Keyboard shortcuts</h2>
+      <p class="hint">
+        These shortcuts work in every kind of tab, including new-tab and browser pages.
+        Defaults: <kbd>Alt+Shift+←</kbd> / <kbd>Alt+Shift+→</kbd> (<kbd>⌘⇧←</kbd> / <kbd>⌘⇧→</kbd> on macOS).
+        If you want a different combination — or none at all — change or clear it in your browser's shortcut settings.
+      </p>
+
+      <ul class="shortcut-list">
+        <li class="shortcut-row">
+          <div class="shortcut-text">
+            <span class="shortcut-name">Close tabs to the left</span>
+            <span class="shortcut-value" id="left-value">…</span>
+          </div>
+          <button type="button" class="btn" id="left-change">Change…</button>
+        </li>
+        <li class="shortcut-row">
+          <div class="shortcut-text">
+            <span class="shortcut-name">Close tabs to the right</span>
+            <span class="shortcut-value" id="right-value">…</span>
+          </div>
+          <button type="button" class="btn" id="right-change">Change…</button>
+        </li>
+      </ul>
+
+      <p class="hint" id="shortcut-hint"></p>
+      <p class="notice" id="unassigned-notice" hidden>
+        A default shortcut could not be assigned by the browser. Another extension or the browser itself
+        probably already uses it — choose a different combination on the shortcut settings page.
+      </p>
+    </section>
+
+    <section class="card" aria-labelledby="behaviour-heading">
+      <h2 id="behaviour-heading">Behaviour</h2>
+      <label class="toggle">
+        <input type="checkbox" id="keep-pinned" checked>
+        <span>
+          <span class="toggle-title">Keep pinned tabs</span>
+          <span class="toggle-desc">Skip pinned tabs when closing the tabs on one side.</span>
+        </span>
+      </label>
+      <p class="saved" id="saved-status" role="status" aria-live="polite"></p>
+      <p class="hint">
+        Closed tabs go into the browser's normal "recently closed" history, so <kbd>Ctrl+Shift+T</kbd>
+        (<kbd>⌘⇧T</kbd> on macOS) brings them back one at a time, starting with the tab that was
+        closest to the current one.
+      </p>
+    </section>
+  </main>
+  <script src="lib/close-logic.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "name": "close-tabs-to-side",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Browser extension: close all tabs to the left or right of the current tab.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "icons": "node scripts/make-icons.mjs",
+    "build": "node scripts/build.mjs",
+    "test:unit": "node --test tests/unit/close-logic.test.mjs",
+    "test:lint": "web-ext lint --source-dir dist/firefox --output text",
+    "test:chrome": "node tests/e2e/chrome.test.mjs",
+    "test:firefox": "node tests/e2e/firefox.test.mjs",
+    "test": "npm run build && npm run test:unit && npm run test:lint && npm run test:chrome && npm run test:firefox"
+  },
+  "devDependencies": {
+    "playwright": "^1.56.0",
+    "selenium-webdriver": "^4.38.0",
+    "web-ext": "^8.9.0"
+  }
+}

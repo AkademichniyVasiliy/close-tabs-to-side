@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Close tabs</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="popup">
+    <h1 class="title">Close tabs…</h1>
+    <button id="btn-left" class="action" type="button">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M14 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="label">to the left</span>
+    </button>
+    <button id="btn-right" class="action" type="button">
+      <span class="label">to the right</span>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M10 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <p class="shortcuts">
+      <span id="shortcut-left" class="kbd"></span>
+      <span id="shortcut-right" class="kbd"></span>
+    </p>
+  </main>
+  <script src="lib/close-logic.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

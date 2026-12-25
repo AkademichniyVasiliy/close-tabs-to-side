@@ -1,0 +1,123 @@
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --fg: #1f2937;
+  --muted: #6b7280;
+  --btn-bg: #f3f4f6;
+  --btn-bg-hover: #e5e7eb;
+  --btn-border: #d1d5db;
+  --accent: #2563eb;
+  --btn-fg: #1f2937;
+  --kbd-bg: #eef2ff;
+  --kbd-fg: #3730a3;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1f2430;
+    --fg: #f3f4f6;
+    --muted: #9ca3af;
+    --btn-bg: #2c3444;
+    --btn-bg-hover: #384257;
+    --btn-border: #3f4a5f;
+    --accent: #60a5fa;
+    --btn-fg: #f3f4f6;
+    --kbd-bg: #2b3252;
+    --kbd-fg: #c7d2fe;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.popup {
+  width: 232px;
+  padding: 12px;
+}
+
+.title {
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0.01em;
+}
+
+.action {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  border: 1px solid var(--btn-border);
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease, transform 80ms ease;
+}
+
+.action:hover:not(:disabled) {
+  background: var(--btn-bg-hover);
+  border-color: var(--accent);
+}
+
+.action:active:not(:disabled) { transform: scale(0.985); }
+
+.action:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.action:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+#btn-left { justify-content: flex-start; }
+#btn-right { justify-content: flex-end; }
+
+.icon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  color: var(--accent);
+}
+
+.status {
+  min-height: 18px;
+  margin: 2px 0 6px;
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.shortcuts {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin: 0;
+  min-height: 20px;
+  flex-wrap: wrap;
+}
+
+.kbd {
+  font: 11px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  padding: 3px 6px;
+  border-radius: 5px;
+  background: var(--kbd-bg);
+  color: var(--kbd-fg);
+  white-space: nowrap;
+}
+
+.kbd:empty { display: none; }

@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "Close Tabs to the Left/Right",
+  "short_name": "Close Tabs Left/Right",
+  "version": "1.0.0",
+  "description": "Close all tabs to the left or to the right of the current tab with one click or a keyboard shortcut.",
+  "permissions": ["storage"],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Close tabs to the left/right",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "commands": {
+    "close-tabs-left": {
+      "suggested_key": {
+        "default": "Alt+Shift+Left",
+        "mac": "Command+Shift+Left"
+      },
+      "description": "Close all tabs to the left of the current tab"
+    },
+    "close-tabs-right": {
+      "suggested_key": {
+        "default": "Alt+Shift+Right",
+        "mac": "Command+Shift+Right"
+      },
+      "description": "Close all tabs to the right of the current tab"
+    }
+  }
+}
